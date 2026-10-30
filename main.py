@@ -1,113 +1,109 @@
-def show_menu():
-    print('Главное меню:')
-    print('1. Ввод размера массива')
-    print('2. Создание массива')
-    print('3. Просмотр массива')
-    print('4. Выполнение функций')
-    print('5. Выход')
+import numpy as np
 
-def show_functions_menu():
-    print('\nВыполнение функций')
-    print('1. Функция 6: Суммы строк и столбцов')
-    print('2. Функция 7: Главная и побочная диагонали')
-    print('3. Функция 9: Сумма элементов выше главной диагонали')
-    print('4. Функция 24: Индексы максимального элемента')
-    print('5. Функция 26: Минимум среди максимумов строк')
-    print('0. Назад')
+def print_menu():
+    print("\nГлавное меню:")
+    print("1. Ввод размера массива")
+    print("2. Создание массива")
+    print("3. Просмотр созданного массива")
+    print("4. Выполнение функций")
+    print("5. Выход")
 
-def main():
-    rows, cols = 0, 0
-    matrix = []
-    
-    while True:
-        show_menu()
-        try:
-            choice = int(input('Выберите пункт: '))
-        except ValueError:
-            print('Введите число от 1 до 5')
+rows, cols = 0, 0
+matrix = None
+
+while True:
+    print_menu()
+    choice = input("Выберите пункт из меню: ")
+
+    if choice == '1':
+        print("\nВведите размер массива")
+        rows = int(input("Количество строк: "))
+        cols = int(input("Количество столбцов: "))
+        print(f"Размер установлен: {rows} строк, {cols} столбцов.")
+
+    elif choice == '2':
+        if rows == 0 or cols == 0:
+            print("Сначала введите размер массива в пункте 1!")
             continue
+        print("\nСоздание массива:")
+        print("1. Вручную\n2. Автоматически\n3. Назад")
+        sub_choice = input("Ваш выбор: ")
+        
+        if sub_choice == '1':
+            matrix = np.zeros((rows, cols), dtype=int)
+            for i in range(rows):
+                for j in range(cols):
+                    matrix[i][j] = int(input(f"Элемент [{i}][{j}]: "))
+            print("Массив создан")
+        elif sub_choice == '2':
+            matrix = np.random.randint(0, 101, size=(rows, cols))
+            print("Массив автоматически заполнен случайными числами от 0 до 100")
             
-        if choice == 1:
-            print('\nВведите размер массива')
-            rows = int(input('Количество строк: '))
-            cols = int(input('Количество столбцов: '))
-            print(f'Размер установлен: {rows} строк, {cols} столбцов.\nГлавное меню:')
-        elif choice == 2:
-            if rows == 0 or cols == 0:
-                print('Сначала введите размер массива (пункт 1)!')
-                continue
-            print('\nСоздание массива:')
-            print('1. Вручную')
-            print('2. Автоматически')
-            print('3. Назад')
-            sub_choice = int(input('Ваш выбор: '))
-            if sub_choice == 1:
-                matrix = []
-                for i in range(rows):
-                    row = []
-                    for j in range(cols):
-                        val = int(input(f'Элемент [{i}][{j}]: '))
-                        row.append(val)
-                    matrix.append(row)
-                print('Массив создан')
-        elif choice == 3:
-            if not matrix:
-                print('Массив еще не создан (пункт 2)!')
-                continue
-            print('\nВаш массив:')
-            for row in matrix:
-                print(row)
-            print('Главное меню:')
-        elif choice == 4:
-            if not matrix:
-                print('Сначала создайте массив!')
-                continue
-            while True:
-                show_functions_menu()
-                f_choice = int(input('Выберите функцию: '))
-                
-                if f_choice == 1:
-                    print('\nФункция 6: Суммы строк и столбцов')
-                    print('Суммы строк:')
-                    for idx, r in enumerate(matrix):
-                        print(f'Строка {idx}: {sum(r)}')
-                    print('Суммы столбцов:')
-                    for c_idx in range(cols):
-                        c_sum = sum(matrix[r_idx][c_idx] for r_idx in range(rows))
-                        print(f'   Столбец {c_idx}: {c_sum}')
-                elif f_choice == 2:
-                    print('\nФункция 7: Главная и побочная диагонали')
-                    diag1 = [matrix[i][i] for i in range(min(rows, cols))]
-                    diag2 = [matrix[i][cols - 1 - i] for i in range(min(rows, cols))]
-                    print(f'Главная диагональ: {diag1}')
-                    print(f'Побочная диагональ: {diag2}')
-                elif f_choice == 3:
-                    print('\nФункция 9: Сумма элементов выше главной диагонали')
-                    s = sum(matrix[i][j] for i in range(rows) for j in range(cols) if j > i)
-                    print(f'Сумма элементов выше главной диагонали: {s}')
-                elif f_choice == 4:
-                    print('\nФункция 24: Индексы максимального элемента')
-                    max_val = max(max(r) for r in matrix)
-                    print(f'Максимальный элемент: {max_val}')
-                    for i in range(rows):
-                        for j in range(cols):
-                            if matrix[i][j] == max_val:
-                                print(f'Находится в строке {i}, столбце {j}')
-                elif f_choice == 26:
-                    print('\nФункция 26: Минимум среди максимумов строк')
-                    row_maxes = [max(r) for r in matrix]
-                    min_of_max = min(row_maxes)
-                    print(f'Минимальный элемент среди максимальных: {min_of_max}')
-                    for i in range(rows):
-                        if max(matrix[i]) == min_of_max:
-                            for j in range(cols):
-                                if matrix[i][j] == min_of_max:
-                                    print(f'Находится в строке {i}, столбце {j}')
-                elif f_choice == 0:
-                    break
-        elif choice == 5:
-            print('Выход.')
-            break
+    elif choice == '3':
+        if matrix is None:
+            print("Массив еще не создан!")
+        else:
+            print("\nВаш массив:")
+            print(matrix)
 
-if __name__ == "__main__":
-    main()
+    elif choice == '4':
+        if matrix is None:
+            print("Массив еще не создан!")
+            continue
+        
+        while True:
+            print("\nВыполнение функций")
+            print("1. Функция 7: Главная и побочная диагонали")
+            print("2. Функция 9: Сумма элементов выше главной диагонали")
+            print("3. Функция 26: Минимум среди максимумов строк")
+            print("4. Функция 29: Сумма элементов ниже побочной диагонали")
+            print("5. Функция 31: Максимум среди минимумов столбцов")
+            print("0. Назад")
+            
+            f_choice = input("Выберите функцию: ")
+            
+            if f_choice == '1':
+                if rows != cols:
+                    print("Матрица должна быть квадратной для диагоналей!")
+                    continue
+                diag_main = np.diag(matrix)
+                diag_sec = np.diag(np.fliplr(matrix))
+                print(f"Главная диагональ: {diag_main.tolist()}")
+                print(f"Побочная диагональ: {diag_sec.tolist()}")
+                
+            elif f_choice == '2':
+                if rows != cols:
+                    print("Матрица должна быть квадратной!")
+                    continue
+                total_above = np.sum(matrix[np.triu_indices(rows, k=1)])
+                print(f"Сумма элементов выше главной диагонали: {total_above}")
+                
+            elif f_choice == '3':
+                row_maxes = np.max(matrix, axis=1)
+                result_3 = np.min(row_maxes)
+                idx = np.where(matrix == result_3)
+                print(f"Минимальный элемент среди максимальных строк: {result_3}")
+                print(f"Находится в строке {idx[0][0]}, столбце {idx[1][0]}")
+                
+            elif f_choice == '4':
+                if rows != cols:
+                    print("Матрица должна быть квадратной!")
+                    continue
+                flipped = np.fliplr(matrix)
+                mask = np.tril(np.ones_like(flipped), k=-1)
+                total_below_sec = np.sum(flipped[mask == 1])
+                print(f"Сумма элементов ниже побочной диагонали: {total_below_sec}")
+                
+            elif f_choice == '5':
+                col_mins = np.min(matrix, axis=0)
+                result_5 = np.max(col_mins)
+                idx = np.where(matrix == result_5)
+                print(f"Максимальный элемент среди минимальных столбцов: {result_5}")
+                print(f"Находится в строке {idx[0][0]}, столбце {idx[1][0]}")
+                
+            elif f_choice == '0':
+                break
+
+    elif choice == '5':
+        print("Выход из программы.")
+        break
